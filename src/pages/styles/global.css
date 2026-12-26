@@ -1,0 +1,33 @@
+html {
+  background-color: #141B41;
+  color: #6F9CEB;
+  font-family: sans-serif;
+}
+
+a {
+    color: #98B9F2;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus-visible {
+  color: #98B9F2;
+}
+
+body {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 100ch;
+  padding: 5rem;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  margin: 1rem 0;
+  font-size: 2.5rem;
+}

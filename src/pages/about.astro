@@ -1,4 +1,21 @@
 ---
+import './styles/global.css';
+const pageTitle = "About FROUP";
+const identity = {
+  firstName: "Benny",
+  country: "Australia",
+  hobbies: ["photography", "Video editing", "Sound production", "Music"],
+};
+
+const theEVILList = ["EVIL", "EVIL", "EVIL", "EVIL", "EVIL", "EVIL"];
+
+const EVIL = false;
+const finished = false;
+const goal = 3;
+
+const EVILColor = "crimson";
+const fontWeight = "Bold";
+const textCase = "uppercase";
 ---
 
 <html lang="en">
@@ -8,13 +25,39 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>FROUP</title>
+        <title>{pageTitle}</title>
+        <style define:vars={{EVILColor, fontWeight, textCase}}>
+        h1 {
+            color: purple;
+            font-size: 4rem;
+        }
+        .evil {
+        color: var(--EVILColor);
+        font-weight: var(--fontWeight);
+        text-transform: var(--textCase);
+        }
+        </style>
 	</head>
 	<body>
         <a href="/">Home</a>
         <a href="/about/"> About</a>
         <a href="/photos/"> Photos</a>
-		<h1>about FROUP</h1>
+        <h1>{pageTitle}</h1>
         <p>HI HIH HIHIIHIHIHIHIHI [insert text here]</p>
+        <p>Here are a few facts about me:</p>
+    <ul>
+    <li>My name is {identity.firstName}.</li>
+    <li>I live in {identity.country}.</li>
+    {identity.hobbies.length >= 2 &&
+    <li>my hobbies are: {identity.hobbies[0]}, {identity.hobbies[1]}, {identity.hobbies[2]}</li>
+    }
+    </ul>
+    <p>here are some of my EVILS:</p>
+    <ul>
+        {theEVILList.map((evil) => <li class="evil">{evil}</li>)}
+    </ul>
+    {EVIL && <p>I am feeling evil.</p>}
+
+    {goal === 3 ? <p>it is 3.</p> : <p>it is not 3 sad</p>}
 	</body>
 </html>
